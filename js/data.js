@@ -8,9 +8,9 @@ window.SITE = {
   resumePdf: "files/Nick Yu Resume.pdf",
 
   nav: [
-    { label: "Work", href: "index.html#work" },
-    { label: "About", href: "about.html" },
-    { label: "Resume", href: "resume.html" }
+    { label: "Work", page: "index", hash: "work" },
+    { label: "About", page: "about" },
+    { label: "Resume", page: "resume" }
   ],
 
   hero: {

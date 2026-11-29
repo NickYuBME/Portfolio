@@ -147,7 +147,7 @@
   if (nav) {
     const n = S.projects.length;
     const prev = S.projects[(i - 1 + n) % n], next = S.projects[(i + 1) % n];
-    const c = (p, label, cls) => `<a class="card cs-navcard ${cls}" href="${p.slug}.html">
+    const c = (p, label, cls) => `<a class="card cs-navcard ${cls}" href="${p.slug}${window.__linkExt || ""}">
       <div class="cs-navlabel">${label}</div>
       <div class="card-img"><picture><source media="(max-width: 760px)" srcset="images/mobile/${encodeURI(p.card.replace(/^images\//, ""))}"><img class="img-light" src="${p.card}" alt="${p.company} project" loading="lazy"></picture><picture><source media="(max-width: 760px)" srcset="images/mobile/${encodeURI(p.card.replace(/^images\//, "").replace(".png", "-dark.png"))}"><img class="img-dark" src="${p.card.replace(".png", "-dark.png")}" alt="${p.company} project" loading="lazy"></picture></div>
       <div class="card-body"><h3>${p.title}</h3><div class="card-role">${p.role} @ ${p.company}</div></div></a>`;

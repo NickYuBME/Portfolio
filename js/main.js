@@ -1,7 +1,13 @@
 // Shared components: nav, footer, project cards, resume, scroll reveal.
 (function () {
   const S = window.SITE;
-  const page = location.pathname.split("/").pop() || "index.html";
+  // Clean addresses: GitHub Pages serves nickyu.ca/about from about.html, so links leave off ".html"
+  // (the preview copy sets window.__linkExt = ".html" for hosts that need the full file name)
+  const EXT = window.__linkExt || "";
+  const pageKey = (p) => decodeURIComponent(p || "").replace(/\.html$/, "") || "index";
+  const page = pageKey(location.pathname.split("/").pop());
+  const url = (key, hash) => (key === "index" ? (EXT ? "index" + EXT : "./") : key + EXT) + (hash ? "#" + hash : "");
+  window.__url = url;
   const $ = (sel) => document.querySelector(sel);
 
   // Desktop gets the full-quality image; phones get the lighter copy in images/mobile/
@@ -15,7 +21,7 @@
     el.className = "nav";
     el.innerHTML = `
       <div class="wrap">
-        <a href="index.html" class="nav-name">${S.name}</a>
+        <a href="${url("index")}" class="nav-name">${S.name}</a>
         <div class="nav-right">
         <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
           <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -23,7 +29,7 @@
         </button>
         <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
         <div class="nav-links">
-          ${S.nav.map((n) => `<a href="${n.href}"${n.href === page ? ' aria-current="page"' : ""}>${n.label}</a>`).join("")}
+          ${S.nav.map((n) => `<a href="${url(n.page, n.hash)}"${n.page === page && !n.hash ? ' aria-current="page"' : ""}>${n.label}</a>`).join("")}
           <div class="nav-icons">
             <a class="nav-icon" href="mailto:${S.email}" aria-label="Email ${S.name}"><img src="images/email icon.png" alt=""></a>
             <a class="nav-icon" href="${S.linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="images/linkedin icon.png" alt=""></a>
@@ -56,7 +62,7 @@
     }));
     // "Nick Yu" always takes you to the top of the home page
     el.querySelector(".nav-name").addEventListener("click", (e) => {
-      if (page !== "index.html") return; // other pages: normal link to index.html
+      if (page !== "index") return; // other pages: normal link to the home page
       e.preventDefault();
       links.classList.remove("open");
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -69,7 +75,7 @@
     if (!el) return;
     el.className = "footer";
     el.innerHTML = `<div class="wrap"><span>made by nick yu</span>
-      <span><a href="mailto:${S.email}">Email</a> &middot; <a href="${S.linkedin}" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="resume.html">Resume</a></span></div>`;
+      <span><a href="mailto:${S.email}">Email</a> &middot; <a href="${S.linkedin}" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="${url("resume")}">Resume</a></span></div>`;
   }
 
   function renderHero() {
@@ -82,12 +88,12 @@
       <p class="lead">Previously @ ${h.previously.map((p, i) => (i === h.previously.length - 1 ? "and " : "") + `<a href="${p.url}" target="_blank" rel="noopener">${p.name}</a>`).join(", ")}</p>
       <div class="btn-row" style="margin-top:28px">
         <a class="btn btn-primary" href="#work">Discover my work below &darr;</a>
-        <a class="btn btn-ghost" href="resume.html">View resume</a>
+        <a class="btn btn-ghost" href="${url("resume")}">View resume</a>
       </div></div>`;
   }
 
   function card(p, featured) {
-    return `<a class="card reveal${featured ? " featured" : ""}" href="${p.slug}.html">
+    return `<a class="card reveal${featured ? " featured" : ""}" href="${url(p.slug)}">
       <div class="card-img">${pic(p.card, `class="img-light" alt="${p.company} project" loading="lazy"`)}${pic(p.card.replace(".png", "-dark.png"), `class="img-dark" alt="${p.company} project" loading="lazy"`)}</div>
       <div class="card-body">
         <h3>${p.title}</h3>
@@ -301,11 +307,10 @@
     document.addEventListener("click", (e) => {
       const a = e.target.closest("a[href]");
       if (!a || a.target === "_blank" || e.metaKey || e.ctrlKey || e.shiftKey || a.closest(".toc-list")) return;
-      const m = /^([\w-]+\.html)?(?:#([\w-]*))?$/.exec(a.getAttribute("href"));
+      const m = /^(\.\/|[\w-]+(?:\.html)?)?(?:#([\w-]*))?$/.exec(a.getAttribute("href"));
       if (!m || (!m[1] && m[2] === undefined)) return;
-      const here = location.pathname.split("/").pop() || "index.html";
-      const file = m[1] || here, hash = m[2] || "";
-      if (file === here) {
+      const file = m[1] ? (m[1] === "./" ? "index" : pageKey(m[1])) : page, hash = m[2] || "";
+      if (file === page) {
         if (!hash) return; // e.g. "Nick Yu" on Home has its own scroll-to-top handler
         const el = document.getElementById(hash);
         if (!el) return;
@@ -317,7 +322,7 @@
       const t = window.__themeChosen;
       if (!t) return;
       e.preventDefault();
-      location.assign(file + "#" + (hash ? hash + "-" : "") + "theme-" + t);
+      location.assign(url(file) + "#" + (hash ? hash + "-" : "") + "theme-" + t);
     }, true);
   }
 
