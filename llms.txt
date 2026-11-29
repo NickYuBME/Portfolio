@@ -1,0 +1,24 @@
+# Nick Yu
+
+> Lead Product Manager, Go-to-Market at IBM. Leads go-to-market strategy for IBM Cognos Analytics ($450M annual revenue). Product management background in pricing, packaging, positioning, licensing and partnerships for IBM Data & AI software. University of Waterloo Biomedical Engineering (BASc). Team Canada dragon boat paddler: 2x world record holder, 3x world champion.
+
+## Resume
+- [Resume (web)](https://nickyu.ca/resume.html): full resume as a web page
+- [Resume (PDF)](https://nickyu.ca/files/Nick%20Yu%20Resume.pdf): one-page PDF
+
+## Experience highlights
+- IBM, Lead Product Manager, Go-to-Market (Sep 2026 - Present): repositioning Cognos Analytics for the agentic BI era; business value framework and co-sell enablement used by thousands of sellers
+- IBM, Product Manager (Jan 2023 - Aug 2026): watsonx.data intelligence launch ($36M first year); new licensing metric and business model (+31% YoY revenue, most profitable quarter in history); $51M from partnerships; $34M from a support-extension process
+- IBM, Associate Product Manager (Jun 2022 - Dec 2022): growth strategy for $80M+ products; SPSS Statistics orders +19%; $15M reallocated; $10M exposure cut
+- Product Manager Intern at Statflo, LCBO and Cinchy (2020 - 2021)
+
+## Case studies
+- [Taking Statflo into Banking](https://nickyu.ca/textkit.html): how I executed product management best practices to unlock a new market opportunity in the financial services space
+- [Leaving a Legacy at the LCBO](https://nickyu.ca/lcbodesk.html): how I built something that'll be used by LCBO co-op students for years to come, and the LCBO|next apps it supports, like MUDD
+- [Helping Patients, Without an MD](https://nickyu.ca/helping-patients.html): how I set in motion a multi-million dollar project for one of Toronto's biggest hospitals
+- [Saving Lives With Speakers](https://nickyu.ca/life-saving-speakers.html): the underrated (but fire-rated) system that keeps millions of people alive when it matters most
+
+## Contact
+- Email: nickyu.career@gmail.com
+- LinkedIn: https://www.linkedin.com/in/nick-yu/
+- [About](https://nickyu.ca/about.html)
