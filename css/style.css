@@ -546,3 +546,4 @@ ul.r-contact li{display:flex;align-items:center;gap:10px}
   .cs-table-eq th:nth-child(2){border-top:1px solid var(--line)}
   .cs-table-eq td:nth-child(1):last-child,.cs-table-eq tr:last-child td:nth-child(1){border-bottom:0}
 }
+.nav-icon img[src*="linkedin"]{transform:translateY(-3px)} /* the "in" logo sits low on its own; this lines its letters up with the text */
